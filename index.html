@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hasini Thakkallapally — Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg:#0f172a;--panel:#111827;--muted:#94a3b8;--text:#e5e7eb;
+      --brand:#38bdf8;--accent:#22d3ee;--pill:#1f2937;--card:#0b1222;
+      --ring: rgba(56,189,248,.35);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:linear-gradient(180deg,#0b1020,#0f172a 40%,#0b1020);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+
+    a{color:var(--brand);text-decoration:none;transition:.3s}
+    a:hover{color:var(--accent)}
+
+    /* Navbar */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.7);backdrop-filter:blur(8px);border-bottom:1px solid rgba(148,163,184,.15)}
+    .nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+    .logo{font-weight:700;cursor:pointer}
+    .menu{display:flex;gap:14px;flex-wrap:wrap}
+    .menu a{padding:8px 12px;border-radius:999px;color:var(--text)}
+    .menu a:hover{background:var(--pill)}
+
+    /* Hero */
+    .hero{max-width:1100px;margin:32px auto 0;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;padding:0 20px;align-items:center;opacity:0;transform:translateY(30px);transition:all 1s ease}
+    .hero.show{opacity:1;transform:translateY(0)}
+    .hero-card{background:linear-gradient(180deg,#0b1222,#0e1528);border:1px solid rgba(148,163,184,.2);border-radius:20px;padding:28px;box-shadow:0 6px 28px rgba(2,8,23,.45);transition:.3s}
+    .hero-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 10px 24px rgba(56,189,248,.35)}
+    .hero h1{font-size:clamp(26px,4vw,36px);margin:0 0 6px}
+    .typing{border-right:2px solid var(--brand);white-space:nowrap;overflow:hidden;display:inline-block;animation:typing 3s steps(30,end), blink .7s infinite}
+    @keyframes typing{from{width:0}to{width:100%}}
+    @keyframes blink{50%{border-color:transparent}}
+    .tag{color:var(--muted)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+    .chip{background:var(--pill);padding:6px 10px;border-radius:999px;font-size:13px;color:#cbd5e1}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.3);color:var(--text);background:#0a1222;cursor:pointer;transition:.3s}
+    .btn.primary{background:linear-gradient(90deg,var(--brand),var(--accent));color:#00111a;border:none}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(56,189,248,.35)}
+    .profile-pic{width:260px;height:260px;border-radius:50%;object-fit:cover;box-shadow:0 0 18px rgba(56,189,248,.6);margin:auto;display:block;border:3px solid var(--accent)}
+    .icons a{font-size:20px;margin-right:12px;color:var(--text)}
+    .icons a:hover{color:var(--accent)}
+
+    /* Sections */
+    section{max-width:1100px;margin:28px auto;padding:0 20px;opacity:0;transform:translateY(40px);transition:all 1s ease}
+    section.show{opacity:1;transform:translateY(0)}
+    h2{font-size:clamp(22px,3vw,28px);margin:10px 0 16px}
+
+    /* Cards */
+    .cards{display:flex;flex-direction:column;gap:16px}
+    .grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+    .card{background:linear-gradient(180deg,#0b1222,#0e1528);border:1px solid rgba(148,163,184,.18);border-radius:16px;padding:18px;transition:.3s}
+    .card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 10px 24px rgba(56,189,248,.35)}
+    .card h3{margin:0 0 8px;font-size:18px}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+    ul{margin:8px 0 0 18px}
+
+    /* Education */
+    .edu-card{background:#111827;border-radius:16px;padding:20px;border:1px solid rgba(148,163,184,.2);display:flex;flex-direction:column;gap:8px}
+    .edu-info h3{margin:0;font-size:20px}
+    .badge{background:#2563eb;color:#fff;padding:6px 12px;border-radius:8px;font-weight:600;align-self:flex-start}
+    .course-tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px}
+    .course-tag{background:#1f2937;padding:6px 12px;border-radius:999px;font-size:13px;color:#e2e8f0}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(148,163,184,.15);padding:26px 20px;margin-top:30px;color:var(--muted);text-align:center}
+
+    /* Responsive */
+    @media (max-width: 768px){
+      .hero{grid-template-columns:1fr;gap:20px;text-align:center}
+      .cta{justify-content:center}
+      .profile-pic{width:200px;height:200px}
+      .menu{justify-content:center}
+      .nav-inner{flex-direction:column;gap:8px}
+    }
+    @media (max-width: 480px){
+      .profile-pic{width:160px;height:160px}
+      h2{font-size:20px}
+      .card h3{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo">Hasini Thakkallapally</div>
+      <div class="menu">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#internship">Internship</a>
+        <a href="#projects">Projects</a>
+        <a href="#certs">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="intro">
+    <div class="hero-card">
+      <p class="tag">Hello! I'm</p>
+      <h1><span class="typing">Hasini Thakkallapally</span></h1>
+      <p class="tag">Web Development • MERN Stack Enthusiast • Frontend & Backend Developer</p>
+      <div class="chips">
+        <span class="chip">C</span>
+        <span class="chip">C++</span>
+        <span class="chip">HTML5</span>
+        <span class="chip">CSS3</span>
+        <span class="chip">JavaScript (ES6+)</span>
+        <span class="chip">React.js</span>
+        <span class="chip">Git & GitHub</span>
+        <span class="chip">Visual Studio Code</span>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="Hasini_Thakkallapally_Resume.pdf" download>Download Resume</a>
+      </div>
+      <div class="icons" style="margin-top:16px">
+        <a href="mailto:hasinithakkallapally18@gmail.com"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.linkedin.com/in/hasini-thakkallapally-b002492a4" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/hasinirao1" target="_blank"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+    <div class="hero-card" style="display:flex;align-items:center;justify-content:center">
+      <img src="profile.jpg" alt="Hasini Profile Picture" class="profile-pic" />
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p>I am a Computer Science student enrolled in the 3+1 International Engineering Program, currently pursuing my degree at SR University and preparing to transfer to a partner university in the U.S. for my final year. With a strong passion for web development and problem-solving, I have built skills in front-end and back-end technologies, particularly the MERN stack. I enjoy creating interactive, user-friendly applications and continuously enhancing my expertise to contribute to impactful global projects.</p>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu-card">
+      <div class="edu-info">
+        <h3>SR University</h3>
+        <p>Warangal</p>
+        <p>B.Tech in Computer Science and Engineering</p>
+        <p class="meta">Aug 2023 – May 2027</p>
+        <div class="course-tags">
+        <span class="course-tag">Programming for Problem Solving (C Programming)</span>
+        <span class="course-tag">Operating Systems</span>
+        <span class="course-tag">Data Structures</span>
+        <span class="course-tag">Discrete Mathematics</span>
+        <span class="course-tag">Digital Logic Design</span>
+        <span class="course-tag">Object Oriented Programming using C++</span>
+        <span class="course-tag">Database Management Systems</span>
+        </div>
+      </div>
+      <div class="badge">CGPA 9.1</div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="cards">
+      <div class="card"><h3>Programming Languages</h3><p>C, C++</p></div>
+      <div class="card"><h3>Frontend</h3><p>HTML5, CSS3, JavaScript (ES6+), React.js</p></div>
+      <div class="card"><h3>Tools & Platforms</h3><p>Git & GitHub, Visual Studio Code</p></div>
+    </div>
+  </section>
+
+  <!-- Internship -->
+  <section id="internship">
+    <h2>Internship Experience</h2>
+    <div class="card">
+      <h3>CodexIntern — Virtual Internship (Basic Web Development)</h3>
+      <p class="meta">July 2025</p>
+      <ul>
+        <li>Built a <strong>Login Form with Validation</strong> using HTML, CSS, and JavaScript.</li>
+        <li>Developed a <strong>Spotify Song Downloader Prototype</strong> using HTML, CSS, JavaScript, and RapidAPI integration.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid-cards">
+      <div class="card">
+        <h3>Fabric Store Billing System</h3>
+        <p class="meta">C (Console Application)</p>
+        <ul>
+          <li>Developed a console-based <strong>Fabric Store Billing System</strong> using C to automate customer billing.</li>
+          <li>Implemented <strong>item catalog, price calculation, tax and discount features</strong>, and generated digital invoices.</li>
+          <li>Reduced manual calculation errors and improved checkout efficiency.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>E-Commerce Web App — Mulkanur Dairy (Frontend Prototype)</h3>
+        <p class="meta">HTML, CSS, JavaScript</p>
+        <ul>
+          <li>Built a responsive <strong>e-commerce prototype</strong> for Mulkanur Dairy using HTML, CSS, and JavaScript.</li>
+          <li>Designed intuitive <strong>product catalog, shopping cart, and checkout pages</strong> with mobile-first approach.</li>
+          <li>Integrated <strong>payment gateway simulation</strong> and real-time toast notifications for better user experience.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certs">
+    <h2>Certifications</h2>
+    <div class="grid-cards">
+      <div class="card"><h3>C for Everyone: Programming Fundamentals</h3><p class="meta">Coursera</p></div>
+      <div class="card"><h3>Full Stack Developer Bootcamp (6 weeks)</h3><p class="meta">GeeksforGeeks</p></div>
+      <div class="card"><h3>CodexIntern Certificate</h3><p class="meta">Basic Web Development — Issued Aug 02, 2025</p></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Get in Touch</h3>
+        <p>
+          📱 +91 7386108241 <br/>
+          ✉️ <a href="mailto:hasinithakkallapally18@gmail.com">hasinithakkallapally18@gmail.com</a> <br/>
+          🔗 <a href="https://www.linkedin.com/in/hasini-thakkallapally-b002492a4" target="_blank">LinkedIn</a> <br/>
+          💻 <a href="https://github.com/hasinirao1" target="_blank">GitHub</a> <br/>
+          📍 Warangal, Telangana
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span>Made with love.Hasini Thakkallapally</footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('show'); }});
+    }, {threshold:0.2});
+    document.querySelectorAll('section, .hero').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
